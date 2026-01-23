@@ -1,7 +1,6 @@
 import resolve from '@rollup/plugin-node-resolve';
 import babel from '@rollup/plugin-babel';
 import { DEFAULT_EXTENSIONS } from '@babel/core';
-import peerDepsExternal from 'rollup-plugin-peer-deps-external';
 import typescript from '@rollup/plugin-typescript';
 
 export default {
@@ -11,8 +10,8 @@ export default {
     format: 'es',
     preserveModules: true,
   },
+  external: ['solid-js'],
   plugins: [
-    peerDepsExternal(),
     resolve(),
     typescript(),
     babel({
